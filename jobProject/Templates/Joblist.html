@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+
+
+{% block body %}
+
+
+<h1>Job List</h1>
+
+ {% include "message.html" %}
+
+{% if user.user_type == 'recruiter' %}
+<a href="{% url 'JobAdd' %}" style="color: blue; font-size: 20px;"> Add Job </a>
+
+{% elif user.user_type == 'seeker' %}
+
+
+<form action="" method="GET">
+
+  <label for="job">Search Different types of  Job</label>
+  <select id="job" name="job_type">
+    <option value="">--Select Department--</option>
+    <option value="Full_Time"  >Full Time</option>
+    <option value="Part_Time" >Part Time</option>
+    <option value="Remote" >Remote</option>
+    <option value="Internship" >Internship</option>
+  </select>
+
+      <button type="submit">Filter</button> 
+      <a href="{% url 'Joblist' %}">Clear</a>
+
+
+
+</form>
+
+{% endif %}
+
+
+
+
+<table>
+  <tr>
+    <th>SL</th>
+    <th>Job Title</th>
+    <th>Description</th>
+    <th>Category</th>
+    <th>Skill Requeired</th>
+    <th>Company Name</th>
+    <th>Location</th>
+    <th>Salary</th>
+    <th>Action</th>
+    
+
+  </tr>
+
+
+
+  {% if user.user_type == 'recruiter' %}
+
+      {% for i in job_data %}
+  
+
+  <tr>
+    <td>{{forloop.counter}}</td>
+    <td>{{i.job_title}}</td>
+    <td >{{i.job_description}}</td>
+    <td>{{i.job_category}}</td>
+    <td>{{i.job_skills_required}}</td>
+    <td>{{i.company}}</td>
+    <td>{{i.job_location}}</td>
+    <td>{{i.salary}}</td>
+
+    <td>
+        <a href="">Edit</a>
+        <a href="">Delete</a>
+
+    </td>
+
+  </tr>
+
+  {% endfor %}
+
+
+  
+  {% elif user.user_type == 'seeker' %}
+
+    {% for i in job_type_data %}
+  
+
+  <tr>
+    <td>{{forloop.counter}}</td>
+    <td>{{i.job_title}}</td>
+    <td>{{i.job_description}}</td>
+    <td>{{i.job_category}}</td>
+    <td>{{i.job_skills_required}}</td>
+    <td>{{i.company}}</td>
+    <td>{{i.job_location}}</td>
+    <td>{{i.salary}}</td>
+
+        <td>
+        <a href="">Apply Job</a>
+
+
+    </td>
+
+  </tr>
+
+  {% endfor %}
+
+
+  {% endif %}
+
+
+</table>
+
+
+
+
+
+{% endblock body %}

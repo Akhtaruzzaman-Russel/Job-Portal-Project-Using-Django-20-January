@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+
+
+
+{% block body %}
+
+
+<h2>Add Job</h2>
+
+ {% include "message.html" %}
+
+<form action="" method="POST">
+    {% csrf_token %}
+
+  <label for="fname">Job Title</label>
+  <input type="text" id="fname" name="JobTitle" placeholder="Your name..">
+
+  <label for="description"> Job Description</label>
+<textarea id="description" name="JobDescription" >
+
+</textarea>
+
+  <label for="category">Job Category</label>
+  <select id="category" name="JobCategory">
+    <option value="">--Select Category--</option>
+    <option value="Full_Time">Full Time</option>
+    <option value="Part_Time">Part Time</option>
+    <option value="Remote">Remote</option>
+    <option value="Internship">Internship</option>
+  </select>
+
+  <label for="fname">Skill Requeired</label>
+  <input type="text" id="fname" name="SkillRequeired" placeholder="Skill Requeired..">
+
+
+
+  <label for="lname">Company Name</label>
+  <input type="text" id="lname" name="CompanyName" placeholder="company name..">
+
+  <label for="lname">Job Location</label>
+  <input type="text" id="lname" name="JobLocation" placeholder="location..">
+
+  <label for="lname">Salary</label>
+  <input type="text" id="lname" name="Salary" placeholder="Salary..">
+
+
+
+
+  
+  <input type="submit" value="Submit">
+</form>
+
+
+
+{% endblock body %}

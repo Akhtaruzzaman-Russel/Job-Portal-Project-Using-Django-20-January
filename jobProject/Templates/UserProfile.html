@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+
+{% block body %}
+
+
+<h2 style="text-align:center">User Profile  </h2>
+
+            {% if messages %}
+
+                {% for data in messages %} 
+
+                <p> {{data}}</p>
+                
+                
+                {% endfor %}
+            
+            {% else %}
+            
+            {% endif %}
+
+<div class="card">
+
+
+  {% if user.profile_pic %}
+
+      <img src="/{{user.profile_pic}}" alt="John" style="width:100%">
+  
+  {% else %}
+
+            <img src="https://img.freepik.com/premium-vector/vector-flat-illustration-grayscale-avatar-user-profile-person-icon-gender-neutral-silhouette-profile-picture-suitable-social-media-profiles-icons-screensavers-as-templatex9xa_719432-2210.jpg?semt=ais_hybrid&w=740&q=80" alt="John" style="width:200px">
+  
+  
+  {% endif %}
+
+
+
+
+
+  <h1>Name: {{user.full_name}}</h1>
+  <p class="title"> Designation:{{user.user_type}}</p>
+  <p>Phone: {{user.contact_no}}</p>
+
+<a href="{% url 'ChangePassword' %}" style="color: blue; font-size: 16px;">Change Password</a>
+
+</div>
+
+
+
+{% endblock body %}
